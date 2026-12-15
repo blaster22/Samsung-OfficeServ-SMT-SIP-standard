@@ -1,0 +1,5 @@
+*.local.md
+__pycache__/
+.zig-smt-build/
+backup-privati/
+password_recuperate_*.txt

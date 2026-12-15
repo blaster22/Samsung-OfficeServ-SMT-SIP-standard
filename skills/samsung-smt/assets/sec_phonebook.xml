@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phonebook>
+    <display charset="UTF-8"/>
+    <item index="1">
+        <name>Test eco FreePBX</name>
+        <number>*43</number>
+    </item>
+    <item index="2">
+        <name>Ora FreePBX</name>
+        <number>*60</number>
+    </item>
+</phonebook>

@@ -1,0 +1,84 @@
+# What we learned about the Samsung SMT phones
+
+🇬🇧 English · 🇮🇹 [Italiano](cosa-abbiamo-capito.md)
+
+The **SMT-i5220S** can register with Yeastar using a custom SCME firmware, apply the SIP configuration and the keys provided by the PBX, and send HTTP requests when the call state changes. On the real phone we verified the download and conversion of a PnP profile with P18 and the delivery of Action URLs with P21 installed.
+
+## Yeastar provisioning and Samsung formats
+
+- **How it finds the PBX.** The phone sends a SIP `SUBSCRIBE` to `224.0.1.75` with its real MAC and the **Snom D785** provisioning identity. The PBX replies with a `NOTIFY` saying where to download the profile. The optional IP on the Samsung limits the choice to that PBX. On the P-Series Software Edition we tested, the MAC is bound to `snomD785`, the `YSDP_SnomD` template is chosen and the extension is assigned to **SIP1**. The client downloads the XML directly from Yeastar, without any intermediate service.
+- **How Yeastar generates the file.** In the Software Edition we analysed we found Go `text/template` templates and schemas of the `YSDP_<Vendor><Model>.json` family. The fields for extension, authentication identity, server, transport and keys are separate. We examined the `37.x` appliance family and the `83.x` Software Edition. The PnP test was done on the latter. Whether the D785 is available on other editions and revisions must be checked on the PBX in use.
+- **How Samsung configures a factory phone.** The profiles we saw included `sec_boot.xml`, `sec_phone.xml` and `sec_<MAC>.xml`, for boot, model and device respectively. The `rfu_smti5220S.xml` manifest describes a firmware upgrade. Historical profiles contain the DAL parameters for the SIP identity, the `dal_DeviceScmeSvr*` family for the registrar and `dal_DeviceDisplayNumber` for the displayed number.
+- **How P23 applies the profile.** The converter works field by field on `line_0.conf`, `cm.conf`, `sl.conf`, `aom_0.conf` and `keys.xml`. The proxy section can be missing on older configurations. Missing fields keep the local value or stay empty, and each outcome appears in the log. A key position explicitly left empty is cleared. The registration test starts when the available SIP data is enough to try it.
+- **How P23 exposes diagnostics.** The provisioning history in the admin panel appends events, with PnP attempts, errors and the received link and SIP password. The XML editor can load the received profile, save a local copy and apply it once. Files and history live in `/configs/smt-admin-web`.
+- **How we verified PnP and keys.** On the 5220S with P18 we downloaded the real Yeastar profile and converted it in a temporary area. In that test the received profile had empty key positions. The BLF test with populated keys was done with two phones already configured. A profile applied with empty positions can replace the assignments already present on the phone.
+
+- **History handling since P25.** Writing an event uses at most 50 KiB and leaves a 32 KiB reserve on the settings partition. When the history must be compacted, the temporary copy is synced and replaces the file on the same partition. A failed write is reported in the panel and provisioning continues. The panel shows 30 events per page and protects the download behind the admin sign-in.
+
+- **Yeastar commands since P26.** The PBX sends a SIP NOTIFY with check-sync to the port announced during PnP. Reprovision uses reboot=false and Reboot uses reboot=true. P25 closed the port at the end of discovery. P26 keeps it open and accepts commands from the paired PBX in automatic mode. On a real 5210S we changed the extension and then restarted the phone from the Yeastar portal alone.
+
+- **Reprovision timing since P28.** The 5210S with P26 received the profile within a few seconds. The conversion messages of the D785 template were saved one at a time, with a space check for each line. On the phone’s BusyBox an in-RAM comparison took 11.6 seconds to save 12 events with P26 and 1.1 seconds to save 97 as a batch with the P27 test build. The technique is included in P28. On the 5210S with P28 installed, a local request with an unchanged profile took 5 seconds for the download and another 18 to the result. The history limit, the reserve and the diagnostic lines still apply.
+
+- **P28 RFU upgrade.** The full MAIN download over TFTP from the Samsung menu was verified on the 5210S and 5220S. The initial image check can truncate the first transfer. Check for the following full request and the restart with the new version before closing the server.
+- **MAIN boot logo.** The native interface exports the image and the display descriptor. The LCD module replaces only the exact logo frame with the text chosen in the panel. Writing the field was verified on the 5210S with P28. The boot code that runs before the MAIN follows the Samsung path.
+
+- **BLF and DND on the P28 bench.** On the 5220S the call from the key, the red states while ringing and talking, and steady red with DND on the monitored extension were verified on the two real phones. The key LED went off again after DND was cleared. On the 5210S the Yeastar profile updated key 1, with restart and SIP registration. Calls in both directions worked by dialling from the 5210S and using the BLF key on the 5220S. The LED map for the 5210S remote control needs further testing.
+
+- **P29 tests on real phones.** The 5210S and 5220S completed the RFU upgrade and registration with Yeastar. The two BLF keys started calls to each other. On the 5210S the effective profile stayed unchanged after a new Reprovision command from Yeastar, and the conversion history reported no empty positions beyond the limit. A separate test with a dummy profile produced a single line for the position configured beyond the limit, added the missing AOM entries and kept a Dev_Count value already present.
+
+- **Yeastar phonebook since P31.** The Samsung firmware has no LDAP client, but the system phonebook is an INI file in `/var/tmp/sys_pbook.conf` that the call manager reloads on request. The project’s service reads the Yeastar LDAP directory with the extension credentials received in the D785 profile, adds the Snom personal phonebook and writes the file. On the 5210S, P31 loaded extensions and company contacts.
+- **Setup menu from software (P32).** The menu that opens when you hold `*` at power-on is not in the boot loader but in the Samsung interface of the MAIN (`ggsvca_ipp`). At startup `appmain_task_create` reads the `keyinfo` environment variable and with value `6` picks the mode that creates the setup menu (`m_bootsetup_task_create`). The panel leaves a marker in `/configs/smt-admin-web/boot-setup-once` and `voice_app.rc` consumes it by starting `ggsvca` with `keyinfo=6` once. Verified on the 5210S.
+- **MIPS32r1 CPU.** The factory programs use no MIPS32r2 instructions. The r2 build of the Yeastar service worked while the port was a constant, but computed the LDAP port as 0 on the phone. Since P31 the Yeastar service is built with `-mcpu=mips32`. Check new binaries for r2 instructions before testing.
+
+The HTTP adapter that translated the profiles was an early proposal. The download test from the Samsung confirmed the path chosen for the release, with the PnP client and the translation inside the MAIN. [Illustrated procedure for Yeastar and Samsung](README.md#auto-provisioning-step-by-step)
+
+## Telephony, keys, ringtones and phonebook
+
+- **BLF and LEDs.** With two Samsung phones registered, Yeastar received the subscriptions and sent `dialog` with `early`, `confirmed` and `terminated` states. On the 5220S we watched the key LED change during the call. The applied key is in `aom_0.conf` as `DSSBLF` with `Index` and `Blf_Id`. To see where a test stops, check key, subscription, notification and LED in that order. The key label proves that the name reached the phone.
+- **DND and forwarding.** The jog dial to the right enables DND, the centre cancels it, the left opens the forwarding menu. The port hooks the native Samsung path, sends the PBX feature code and uses the result to update the display. With FreePBX we verified `*78` and `*79` for DND and `*72` and `*73` for forwarding. On Yeastar we saw `*93` and `*91` for DND. Check the codes configured on your PBX before repeating the test.
+- **BLF pickup and ringtones.** Speed dial, BLF and call pickup are separate functions. In the FreePBX test profiles direct pickup uses a dialplan prefix plus the monitored extension. Support for `Alert-Info` with `Bellcore-dr2` was found in the firmware. Distinctive ringing for door phones and shared line signalling need a test on the PBX and model combination you want to install.
+- **Phonebook.** The phone keeps the personal phonebook separate from the system one. The `sec_phonebook.xml` profile shows the Samsung format. On FreePBX the extension display name and the name lookup for external callers are PBX settings. The path we studied for the latter uses Contact Manager and CID Superfecta. [Samsung phonebook example](../../skills/samsung-smt/assets/sec_phonebook.xml)
+
+## Panel, date and time, remote control
+
+- The panel shows the real MAC and copies it. The XML backup includes network, SIP, codecs, keys, NTP and language. The panel data is in `/configs/smt-admin-web`. The **Sync now** button saves the configuration and asks the Samsung SNTP client to reread it, without restarting. The panel applies its own language when you save, while the display reads it at boot. A historical base required the native preference and the value in `phone_info.conf` to match to keep Italian.
+- The Windows remote control is written in C#. On the LAN it finds compatible services, uses the model declared by the firmware to choose the layout and reads the real LCD. Key labels come from `aom_0.conf` in position order. The client takes commands from keyboard, mouse and a virtual handset. The agent uses the web credentials, so a password change also applies to new connections from the app. The interface is available in English and Italian.
+- On the 5210S and 5220S we read the real `128×64` display. On the 5220S we navigated **Menu**, **Log** and **Network Info**, tried the jog dial and watched the LEDs. One frame, measured at steady state, took about `125 ms`. P17 gives priority to commands and reduces the work for each display read. The LED and jog dial module is loaded with the Samsung interface. Loading an intermediate build too early left telephony unavailable.
+
+## Action URLs and a Shelly siren
+
+- The P21 service recognises events from local SIP UDP signalling on port `5060`. **Incoming call** marks the call offer. **Ringing started** follows the `180 Ringing` sent by the phone and **Ringing stopped** means the last active ringing has ended. **Call terminated** marks the end of the call or attempt. **SIP busy** matches `486/600`. The idle/busy transitions take the active calls into account.
+- The panel offers 22 events and saves the HTTP GET IPv4 URLs in `actions.conf`. Each empty field leaves the event disabled. URLs support variables for event, IP, model, call ID, numbers and duration. Sending is separate from telephony. The DND and forwarding commands report their result to the service through a local socket.
+- In P19 the AWK of the factory BusyBox didn’t handle the first access correctly when `actions.conf` was missing. We reproduced the problem with the original BusyBox. P21 checks first that the file exists, uses a raw capture to see outgoing SIP replies and delivers the HTTP GETs with the phone’s `wget`. These changes passed the tests on the real 5220S.
+- The **Ringing started** and **Ringing stopped** pair delivered switch-on and switch-off to the HTTP receiver both when we answered and when the caller cancelled. We also verified incoming, missed, answered and hung-up calls. SIP busy, hold and resume were tested with an isolated SIP flow. A test with a real Shelly relay is still to be done. [Step-by-step Shelly setup](README.md#connect-a-shelly-to-ringing)
+
+## Firmware, RFU and model status
+
+The MAIN contains the added services. On the three Linux MIPS little-endian models we examined, the root is SquashFS 2.1 with LZMA blocks and the persistent configuration lives in `/configs`. Rebuilding requires the exact base, ABI and hooks into the model’s binaries. Before flashing, the filesystem is extracted again, the layout is checked and sizes and checksums are compared. The P23 RFU manifest has `MAIN Upgrade=Y` and `BOOT Upgrade=N`.
+
+The first static PnP client crashed at boot on the 5220S. The next build used the MIPS ABI and the Samsung glibc of the phone. Checking that it loads on the device after rebuilding the image was necessary. In historical bases `/configs/fs_check.sh` takes part in validating the data partition. A result other than the expected one can wipe the configuration. P23 starts the services from the MAIN after the network comes up.
+
+On the 5220S an intermediate build left the web panel unreachable. Recovery worked from the Samsung menu with an RFU upgrade over TFTP, followed by a check of the running version and the registration. If the panel disappears, first check MAC, DHCP lease, address on the display, reachability from the remote control and SIP status. Together these checks show which service is in trouble.
+
+- **SMT-i5220S.** P21 installed and tested with real Yeastar calls. The converter uses 24 D785 positions.
+- **SMT-i5210S.** P23 installed over TFTP on the real phone. The P16 menu tried to download the manifest over HTTP on port `80`, while the PC server used `8880`. The full transfer and the restart worked over TFTP. The remote control read the HTTP attempt and the following `UPGRADE OK` from the original logs. The converter uses the first 14 D785 positions. With P23 the phone downloaded and applied the PnP profile at boot. Yeastar confirmed the registration and the panel showed the history. The Action URL test on this model is still to be completed.
+- **SMT-i5230.** P21 MAIN verified offline. Imports 24 positions, with five physical keys per page. We watched the flow of the two LCDs on a simulated console. The build stays experimental until a real phone is available.
+- **SMT-i5243 and SMT-i5343.** The images we analysed are ARM and use different layouts. The 5243 has APP and a CramFS initrd, while the 5343 has a UBI/UBIFS ROOTFS partition. The services must be rebuilt and tested for that platform.
+- **SMT-i3100 and SMT-i5210 without S.** The packages we analysed contain VxWorks. Porting requires an implementation for that system. The SMT-i5264 is a key module of the host Samsung phone.
+
+## Access and configuration protection
+
+- The [initial P21 panel credentials](README.md#initial-credentials-and-phone-pin) can be checked in the startup script. The PIN of the Samsung user menus is documented separately. The SIP registration password is assigned to the extension by the PBX.
+- In historical bases we identified `security.conf` and values protected with legacy mechanisms and keys shared across the images we analysed. Files can therefore contain access information even when the values look encoded. Treat a backup as confidential material. The analysis covers the revisions we examined.
+- Yeastar firmware archives, App Center packages and backups belong to different flows and use different formats. From the Software Edition we examined we gathered enough information for provisioning. The origin of the outer-layer secret of the appliance packages remained a hypothesis. PnP configuration uses the XMLs generated by the PBX.
+
+## What the skill contains
+
+The skill is the project’s knowledge base for AI assistants and is written in Italian.
+
+- The [main file](../../skills/samsung-smt/SKILL.md) says which procedure to follow for provisioning, FreePBX, remote control, Action URLs, troubleshooting and RFU.
+- The [knowledge base](../../skills/samsung-smt/references/base-di-conoscenza.md) gathers the project’s decisions, the status per model and the evidence collected in testing.
+- The [technical reference](../../skills/samsung-smt/references/firmware-crypto-provisioning.md) describes the SIP and configuration files, the SquashFS layout, persistence, the Samsung DAL parameters and the structure of the Yeastar templates. The skill also includes an [XML phonebook example](../../skills/samsung-smt/assets/sec_phonebook.xml).
+- In the original workspace, `references/banco-locale.local.md` points to notes, backups and the register of recovered credentials. Access values stay in the local register.
+
+In Codex you can call it with `$samsung-smt`, for example to check a BLF LED that stays off or to prepare the PnP test of a model. The distributable version is in the [skill package](../../skills/mega-samsung-smt.skill). For the operating procedure use the [illustrated guide](README.md).
