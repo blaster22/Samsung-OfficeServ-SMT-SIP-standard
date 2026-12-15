@@ -4,7 +4,7 @@
 
 [![Download](https://img.shields.io/github/downloads/blaster22/Samsung-OfficeServ-SMT-SIP-standard/latest/total?label=download)](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest) [![Telefoni aggiornati](https://img.shields.io/github/downloads/blaster22/Samsung-OfficeServ-SMT-SIP-standard/contatore/total?label=telefoni%20aggiornati&color=brightgreen)](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest)
 
-> 🍺 **Ti ha fatto risparmiare un telefono, o una giornata di lavoro?** [**Offrimi una birra**](PAYPAL_LINK_DA_INSERIRE) su PayPal. Non è obbligatoria, ma è molto apprezzata.
+> 🍺 **Ti ha fatto risparmiare un telefono, o una giornata di lavoro?** [**Offrimi una birra**](https://www.paypal.com/qrcodes/p2pqrc/KVCJL2UK9V7UG) su PayPal. Non è obbligatoria, ma è molto apprezzata.
 
 **Dai una seconda vita ai tuoi telefoni Samsung.** I Samsung SMT-i5210S, SMT-i5220S e SMT-i5230 sono telefoni solidi, con display, tasti programmabili e una buona qualità audio. Spesso finiscono in un cassetto, o in discarica, solo perché il loro centralino è stato dismesso. Questo progetto li trasforma in telefoni SIP che funzionano con Yeastar, FreePBX e Asterisk.
 

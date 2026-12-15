@@ -2,7 +2,7 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](LEGGIMI.md)
 
-> 🍺 **Did this save you a phone, or a day of work?** [**Buy me a beer**](PAYPAL_LINK_DA_INSERIRE) on PayPal. Not required, but much appreciated.
+> 🍺 **Did this save you a phone, or a day of work?** [**Buy me a beer**](https://www.paypal.com/qrcodes/p2pqrc/KVCJL2UK9V7UG) on PayPal. Not required, but much appreciated.
 
 **Give your Samsung phones a second life.** The Samsung SMT-i5210S, SMT-i5220S and SMT-i5230 are solid desk phones, with a display, programmable keys and good audio. They often end up in a drawer, or in a landfill, just because the PBX they were built for has been retired. This project turns them into SIP phones that work with Yeastar, FreePBX and Asterisk.
 
