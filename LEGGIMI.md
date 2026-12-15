@@ -16,6 +16,9 @@ Il firmware aggiunge un pannello web, la configurazione automatica da Yeastar co
 
 <table>
 <tr>
+<td colspan="2" align="center"><img src="docs/samsung-smt-p18/immagini/21-display-p32.png" alt="Display del telefono dopo l’aggiornamento: interno registrato, data e tasti" width="420"><br><sub>Il display del telefono dopo l’aggiornamento: interno registrato sul centralino</sub></td>
+</tr>
+<tr>
 <td width="50%"><a href="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png"><img src="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png" alt="Telecomando: display, LED e tasti di un SMT-i5220S in tempo reale"></a><br><sub>Telecomando: display, LED e tasti di un SMT-i5220S in tempo reale</sub></td>
 <td width="50%"><a href="docs/samsung-smt-p18/immagini/10-samsung-manuale.png"><img src="docs/samsung-smt-p18/immagini/10-samsung-manuale.png" alt="Pannello web del telefono: account SIP e server"></a><br><sub>Pannello web del telefono: account SIP e server</sub></td>
 </tr>
@@ -34,14 +37,23 @@ Il firmware aggiunge un pannello web, la configurazione automatica da Yeastar co
 
 👉 [Installazione passo per passo](docs/samsung-smt-p18/LEGGIMI.md#installazione-in-breve), con le spiegazioni per chi non l’ha mai fatto.
 
-## Pacchetti P32
+## Scaricare solo il firmware (senza telecomando)
 
-Se preferisci gli ZIP da servire con un tuo server di aggiornamento:
+Il telecomando non serve se hai già un server TFTP o web, o se non usi Windows. Scarica lo ZIP del tuo telefono:
 
-- [SMT-i5210S](server_upgrade_SCME/porting-serie/SMT-i5210S-SCME-V02.90P32-Yeastar-Telecomando.zip). Collaudo P32 sul telefono completato per RFU, riavvio dal pannello e riavvio nel menu di installazione. Registrazione SIP e rubrica Yeastar verificate con il P31. Tasti BLF e Reprovision verificati con il P29.
-- [SMT-i5220S](server_upgrade_SCME/porting-serie/SMT-i5220S-SCME-V02.90P32-Yeastar-Telecomando.zip). Stesse funzioni del 5210S. Collaudo P29 completato per RFU, registrazione SIP, tasto BLF e DND locale; rubrica Yeastar e riavvio da collaudare.
-- [SMT-i5230](server_upgrade_SCME/porting-serie/SMT-i5230-SCME-V02.90P32-Yeastar-Telecomando.zip). Build sperimentale, con riestrazione del MAIN verificata.
-- [SHA-256 degli ZIP RFU](server_upgrade_SCME/porting-serie/SHA256SUMS.txt).
+| Telefono | Firmware P32 | Stato |
+| --- | --- | --- |
+| SMT-i5210S | [⬇️ SMT-i5210S P32](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SMT-i5210S-SCME-V02.90P32-Yeastar-Telecomando.zip) | Provato sul telefono: aggiornamento, SIP, rubrica Yeastar, tasti BLF, riavvio |
+| SMT-i5220S | [⬇️ SMT-i5220S P32](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SMT-i5220S-SCME-V02.90P32-Yeastar-Telecomando.zip) | Provato sul telefono: aggiornamento, SIP, tasto BLF, DND; rubrica e riavvio da provare |
+| SMT-i5230 | [⬇️ SMT-i5230 P32](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SMT-i5230-SCME-V02.90P32-Yeastar-Telecomando.zip) | Sperimentale |
+
+[Checksum SHA-256](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SHA256SUMS.txt)
+
+1. **Estrai** lo ZIP nella cartella principale di un qualsiasi server TFTP (per esempio [Tftpd64](https://pjo2.github.io/tftpd64/), gratuito, su Windows, o `tftpd-hpa` su Linux) oppure di un server web sulla porta 80. Il file `rfu_smti….xml` deve stare in quella cartella, accanto alla cartella `ITP-SERIES`: non rinominare e non spostare niente.
+2. **Avvia il server** e consentilo nel firewall (il TFTP usa la porta UDP 69).
+3. Accendi il telefono tenendo premuto `*`, scegli **S/W Aggiorna**, inserisci l’indirizzo del server e conferma. Il telefono scarica il firmware e si riavvia da solo.
+
+Controlla il modello esatto e salva la configurazione prima di aggiornare. L’aggiornamento sostituisce l’immagine MAIN e mantiene il BOOT.
 
 ## Novità delle versioni
 

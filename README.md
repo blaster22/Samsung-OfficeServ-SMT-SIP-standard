@@ -18,6 +18,9 @@ The firmware adds a web panel, automatic provisioning from Yeastar with BLF keys
 
 <table>
 <tr>
+<td colspan="2" align="center"><img src="docs/samsung-smt-p18/immagini/21-display-p32.png" alt="Phone display after the upgrade: extension registered, date and soft keys" width="420"><br><sub>The phone’s own display after the upgrade: extension registered on the PBX</sub></td>
+</tr>
+<tr>
 <td width="50%"><a href="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png"><img src="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png" alt="Remote control: live display, LEDs and keys of an SMT-i5220S"></a><br><sub>Remote control: live display, LEDs and keys of an SMT-i5220S</sub></td>
 <td width="50%"><a href="docs/samsung-smt-p18/immagini/10-samsung-manuale.png"><img src="docs/samsung-smt-p18/immagini/10-samsung-manuale.png" alt="Phone web panel: SIP account and server"></a><br><sub>Phone web panel: SIP account and server</sub></td>
 </tr>
@@ -38,16 +41,23 @@ The firmware adds a web panel, automatic provisioning from Yeastar with BLF keys
 
 👉 [Step-by-step installation](docs/samsung-smt-p18/README.md#quick-installation). The upgrade only replaces the phone’s main software, not its boot loader: if something goes wrong you can simply try again, and you can always [go back to the original Samsung firmware](docs/samsung-smt-p18/README.md#going-back-to-the-samsung-factory-firmware).
 
-## P32 packages
+## Download the firmware only (without the remote control)
 
-If you prefer to serve the ZIP files from your own upgrade server:
+You don’t need the remote control if you already have a TFTP or web server, or you are not on Windows. Download the ZIP for your phone:
 
-- [SMT-i5210S](server_upgrade_SCME/porting-serie/SMT-i5210S-SCME-V02.90P32-Yeastar-Telecomando.zip). P32 tested on the phone for RFU upgrade, restart from the panel and restart into the setup menu. SIP registration and Yeastar phonebook verified with P31, BLF keys and Reprovision with P29.
-- [SMT-i5220S](server_upgrade_SCME/porting-serie/SMT-i5220S-SCME-V02.90P32-Yeastar-Telecomando.zip). Same features as the 5210S. P29 tested for RFU upgrade, SIP registration, BLF key and local DND; Yeastar phonebook and restart still to be tested.
-- [SMT-i5230](server_upgrade_SCME/porting-serie/SMT-i5230-SCME-V02.90P32-Yeastar-Telecomando.zip). Experimental build; the MAIN image has been re-extracted and checked.
-- [SHA-256 of the RFU ZIP files](server_upgrade_SCME/porting-serie/SHA256SUMS.txt).
+| Phone | Firmware P32 | Status |
+| --- | --- | --- |
+| SMT-i5210S | [⬇️ SMT-i5210S P32](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SMT-i5210S-SCME-V02.90P32-Yeastar-Telecomando.zip) | Tested on the phone: upgrade, SIP, Yeastar phonebook, BLF keys, restart |
+| SMT-i5220S | [⬇️ SMT-i5220S P32](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SMT-i5220S-SCME-V02.90P32-Yeastar-Telecomando.zip) | Tested on the phone: upgrade, SIP, BLF key, DND; phonebook and restart still to be tested |
+| SMT-i5230 | [⬇️ SMT-i5230 P32](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SMT-i5230-SCME-V02.90P32-Yeastar-Telecomando.zip) | Experimental |
 
-Check the exact model and save the configuration before upgrading. The RFU upgrade replaces the MAIN image and keeps the BOOT.
+[SHA-256 checksums](https://github.com/blaster22/Samsung-OfficeServ-SMT-SIP-standard/releases/latest/download/SHA256SUMS.txt)
+
+1. **Unzip** the file into the main folder of any TFTP server (for example the free [Tftpd64](https://pjo2.github.io/tftpd64/) on Windows, or `tftpd-hpa` on Linux) or of a web server on port 80. The `rfu_smti….xml` file must sit in that main folder, next to the `ITP-SERIES` folder: don’t rename or move anything.
+2. **Start the server** and allow it through the firewall (TFTP uses UDP port 69).
+3. On the phone, power it on holding `*`, choose **S/W Upgrade**, enter the server’s address and confirm. It downloads the firmware and restarts on its own.
+
+Check the exact model and save the configuration before upgrading. The upgrade replaces the MAIN image and keeps the BOOT.
 
 ## What’s new
 
