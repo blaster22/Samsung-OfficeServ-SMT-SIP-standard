@@ -56,3 +56,7 @@ Verifica il modello esatto e salva la configurazione prima di aggiornare. L’RF
 ## Avvertenze
 
 Questo è un progetto indipendente e non ufficiale. Non è affiliato a Samsung, né approvato o supportato da Samsung. Samsung, OfficeServ e i nomi dei modelli sono marchi dei rispettivi proprietari e sono citati solo per indicare con quali telefoni funziona il progetto. I pacchetti firmware sono basati sul software Samsung originale di questi telefoni. Li installi a tuo rischio: il progetto è fornito senza alcuna garanzia.
+
+## Licenza
+
+Il codice e la documentazione del progetto sono distribuiti con [licenza MIT](LICENSE): puoi usarli, modificarli e condividerli liberamente, anche a scopo commerciale, purché mantieni l’avviso di copyright. La licenza non copre il software Samsung originale su cui sono costruiti i pacchetti firmware.

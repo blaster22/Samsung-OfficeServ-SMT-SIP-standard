@@ -60,3 +60,7 @@ In the Samsung panel, **Startup → Startup text** customises the MAIN boot scre
 ## Disclaimer
 
 This is an independent, unofficial project. It is not affiliated with, endorsed by or supported by Samsung. Samsung, OfficeServ and the model names are trademarks of their owners and are used only to say which phones the project works with. The firmware packages are based on the original Samsung software for these phones. You flash them at your own risk: the project comes with no warranty.
+
+## License
+
+The project’s own code and documentation are released under the [MIT License](LICENSE): you can use, modify and share them freely, also commercially, as long as you keep the copyright notice. The license does not cover the original Samsung software that the firmware packages are built on.
