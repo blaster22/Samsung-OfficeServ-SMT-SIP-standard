@@ -14,6 +14,19 @@ The firmware adds a web panel, automatic provisioning from Yeastar with BLF keys
 
 > Guide, panel and remote control are available in English and Italian. Menu names on the phone follow the language set on the phone.
 
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><a href="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png"><img src="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png" alt="Remote control: live display, LEDs and keys of an SMT-i5220S"></a><br><sub>Remote control: live display, LEDs and keys of an SMT-i5220S</sub></td>
+<td width="50%"><a href="docs/samsung-smt-p18/immagini/10-samsung-manuale.png"><img src="docs/samsung-smt-p18/immagini/10-samsung-manuale.png" alt="Phone web panel: SIP account and server"></a><br><sub>Phone web panel: SIP account and server</sub></td>
+</tr>
+<tr>
+<td><a href="docs/samsung-smt-p18/immagini/00-server-firmware.png"><img src="docs/samsung-smt-p18/immagini/00-server-firmware.png" alt="Firmware server built into the remote control"></a><br><sub>Firmware server built into the remote control</sub></td>
+<td><a href="docs/samsung-smt-p18/immagini/11-samsung-tasti.png"><img src="docs/samsung-smt-p18/immagini/11-samsung-tasti.png" alt="Programmable keys with BLF and speed dial"></a><br><sub>Programmable keys with BLF and speed dial</sub></td>
+</tr>
+</table>
+
 ## How to install
 
 1. Check the label under the phone: it must be an **SMT-i5210S**, **SMT-i5220S** or **SMT-i5230**. The 5230 is still experimental.

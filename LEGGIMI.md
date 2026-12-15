@@ -12,6 +12,19 @@ Riutilizzare un telefono che funziona costa meno di comprarne uno nuovo e non ag
 
 Il firmware aggiunge un pannello web, la configurazione automatica da Yeastar con tasti BLF e rubrica, un telecomando per Windows e gli Action URL per collegare sirene e luci alle chiamate.
 
+## Immagini
+
+<table>
+<tr>
+<td width="50%"><a href="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png"><img src="docs/samsung-smt-p18/immagini/16-telecomando-display-e-led.png" alt="Telecomando: display, LED e tasti di un SMT-i5220S in tempo reale"></a><br><sub>Telecomando: display, LED e tasti di un SMT-i5220S in tempo reale</sub></td>
+<td width="50%"><a href="docs/samsung-smt-p18/immagini/10-samsung-manuale.png"><img src="docs/samsung-smt-p18/immagini/10-samsung-manuale.png" alt="Pannello web del telefono: account SIP e server"></a><br><sub>Pannello web del telefono: account SIP e server</sub></td>
+</tr>
+<tr>
+<td><a href="docs/samsung-smt-p18/immagini/00-server-firmware.png"><img src="docs/samsung-smt-p18/immagini/00-server-firmware.png" alt="Server firmware incluso nel telecomando"></a><br><sub>Server firmware incluso nel telecomando</sub></td>
+<td><a href="docs/samsung-smt-p18/immagini/11-samsung-tasti.png"><img src="docs/samsung-smt-p18/immagini/11-samsung-tasti.png" alt="Tasti programmabili con BLF e chiamata rapida"></a><br><sub>Tasti programmabili con BLF e chiamata rapida</sub></td>
+</tr>
+</table>
+
 ## Come si installa
 
 1. Controlla sull’etichetta che il telefono sia un **SMT-i5210S**, **SMT-i5220S** o **SMT-i5230**.
